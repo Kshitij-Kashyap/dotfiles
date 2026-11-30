@@ -19,6 +19,11 @@ opt.numberwidth = 4        -- Width of the number column
 opt.guicursor = "n-v-c:block"
 vim.cmd("highlight Cursor guibg=#ffffff guifg=#000000")
 
+-- Use fish inside Neovim terminals too (login shell was already switched)
+if vim.fn.executable("fish") == 1 then
+  opt.shell = "/usr/bin/fish"
+end
+
 -- System Clipboard support (works with win32yank on WSL)
 opt.clipboard = "unnamedplus"
 
